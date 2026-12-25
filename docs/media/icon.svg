@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="#0F1215"/>
+  <rect x="102" y="102" width="820" height="820" rx="184" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="4"/>
+  <!-- the chamber: an open box on the riverbed, drawn in the ink lines of the map -->
+  <g fill="none" stroke="#ECEFF0" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M512 262L758 404L512 546L266 404Z"/>
+    <path d="M266 404V622L512 764L758 622V404"/>
+    <path d="M512 546V764"/>
+  </g>
+  <!-- the hatching the map uses for the side in shadow -->
+  <g stroke="#ECEFF0" stroke-opacity="0.45" stroke-width="10" stroke-linecap="round">
+    <path d="M556 700L716 512"/>
+    <path d="M556 636L716 448"/>
+    <path d="M590 724L716 576"/>
+    <path d="M556 572L600 522"/>
+  </g>
+  <!-- the signed order: the only blue thing, on its way in -->
+  <rect x="414" y="358" width="196" height="92" rx="46" transform="rotate(30 512 404)" fill="#6F93FF"/>
+</svg>

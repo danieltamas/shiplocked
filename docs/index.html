@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Caisson - agents deploy, you approve with one touch</title>
+<meta name="description" content="Caisson is an open source deploy tool in design. Agents prepare a release, you approve it with one touch, and your server checks that approval before it changes anything. Explore how it works.">
+<link rel="canonical" href="https://caisson.danieltamas.com/">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Caisson">
+<meta property="og:description" content="Agents deploy. You approve with one touch. Your server checks both.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://caisson.danieltamas.com/">
+<meta property="og:image" content="https://caisson.danieltamas.com/media/map-dark.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1215" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="vendor/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Hanken Grotesk";font-weight:100 900;font-display:swap;src:url(vendor/fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Hanken Grotesk";font-weight:100 900;font-display:swap;src:url(vendor/fonts/hanken-grotesk-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02FF}
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#0f1215);--ink:light-dark(#111416,#eceff0);--soft:light-dark(#565d62,#a4adb2);--rule:light-dark(#c9ced1,#343b41);--blue:light-dark(#0b3bff,#6f93ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;display:grid;grid-template-columns:clamp(300px,29vw,400px) minmax(0,1fr);background:var(--paper);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+::selection{background:var(--blue);color:var(--paper)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}h1:focus{outline:0}
+button:disabled{opacity:.35;cursor:default}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+#side{border-right:1px solid var(--ink);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;padding:28px 28px 24px}
+#story{height:100%;display:flex;flex-direction:column}#menu{flex:1;overflow-y:auto;scrollbar-width:none}
+h1{font-size:40px;line-height:1.04;font-weight:500;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.lead{font-size:18px;line-height:1.45;margin:14px 0 0;text-wrap:pretty}
+h2{font-size:15px;font-weight:600;margin:26px 0 6px}
+ol,ul{margin:0;padding-left:20px}li{margin:0 0 7px;text-wrap:pretty}li::marker{color:var(--soft)}
+#tabs{margin:0;border-top:1px solid var(--rule)}
+#tabs button{display:block;width:100%;min-height:44px;border-bottom:1px solid var(--rule);color:var(--soft)}
+#tabs button:hover{color:var(--ink)}#tabs [aria-pressed=true]{color:var(--blue);font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:15px}#all{min-height:44px;margin-top:-10px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}#count{margin-top:-10px}
+#name{font-size:30px}#say{font-size:18px;line-height:1.4;margin:10px 0 0;text-wrap:pretty}
+#run{display:flex;flex-direction:column;flex:1;min-height:0}#scroll{flex:1;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;margin:0 -14px 0 -8px;padding:0 14px 14px 8px}
+#deeds{list-style:none;padding:0;margin:18px 0 0;border-left:1px solid var(--rule)}#deeds li{margin:0;position:relative}#deeds button{padding:7px 0 7px 18px;color:var(--soft);font-size:15px;line-height:1.42;width:100%}
+#deeds li::before{content:"";position:absolute;left:-4.5px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--paper);border:1px solid var(--soft)}
+#deeds .done::before{background:var(--ink);border-color:var(--ink)}#deeds .on::before{background:var(--blue);border-color:var(--blue);transform:scale(1.4)}#deeds .on button{color:var(--ink);font-size:17px;font-weight:500}#deeds button:hover{color:var(--blue)}
+#data{border-top:1px solid var(--rule);padding-bottom:14px}#data h2{margin:12px 0 0}#data pre{margin-top:4px;padding:0;border:0;color:var(--ink);font-size:13px;line-height:1.75}#data span{display:block;white-space:pre-wrap}#data .later{visibility:hidden}#data .hl{color:var(--blue);font-weight:700}#data .ok{color:var(--soft)}
+#tag{position:absolute;left:0;top:0;background:var(--blue);color:var(--paper);font-weight:600;font-size:14px;line-height:1.2;padding:4px 8px;white-space:nowrap;pointer-events:none}
+#resume{display:flex;align-items:center;gap:6px;min-height:44px;margin:-10px 0 6px -4px;font-weight:600;color:var(--blue)}
+#see{position:absolute;left:20px;bottom:20px;margin:0;max-width:min(440px,calc(100% - 90px));background:var(--paper);border:1px solid var(--ink);padding:11px 15px;font-size:16px;line-height:1.4;pointer-events:none;text-wrap:pretty}#see b{color:var(--blue)}
+.fits,.words{margin:16px 0 0}.fits div{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--rule)}.fits dt{font-weight:600}.fits dd,.words dd{margin:0}.words div{margin:7px 0;font-size:15px;line-height:1.45}.words dt{display:inline;font-weight:600}.words dt::after{content:": "}.words dd{display:inline;color:var(--soft)}
+#menu p:not(.lead):not(.hint):not(.links){margin:6px 0 10px;font-size:16px}.links{display:flex;flex-wrap:wrap;gap:0 22px;margin:0}.links a{color:inherit;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;text-decoration-thickness:1px}.links a:hover{color:var(--blue)}
+.hint{color:var(--soft);font-size:15px;margin:4px 0 8px}
+#how li,.kids button{transition:color .2s}#how li.on,.kids button.on b{color:var(--blue)}
+@media(max-height:760px) and (min-width:761px){#side{padding:20px 24px 14px}h1{font-size:32px}#story .lead{font-size:16px;margin-top:8px}#tabs button{min-height:36px}#name{font-size:26px}#deeds{margin-top:12px}}
+.ctl{display:flex;align-items:center;gap:0;padding-top:12px;border-top:1px solid var(--ink)}
+.ctl button{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:4px}
+#play{background:var(--ink);color:var(--paper);padding:0 18px 0 14px;font-weight:500}#play:hover{background:var(--blue)}
+#look{margin-left:auto;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+nav{display:flex;flex-wrap:wrap;gap:0 8px;color:var(--soft);margin:-10px 0 14px;align-items:center}nav button{min-height:44px}nav button:hover{color:var(--blue)}nav i{font-style:normal}
+.kids button{display:grid;width:100%;padding:10px 0;border-top:1px solid var(--rule)}.kids b{font-weight:500}.kids span{color:var(--soft);font-size:15px}.kids button:hover b{color:var(--blue)}
+pre{margin:18px 0 0;padding:12px 0;border-block:1px solid var(--ink);font:14px/1.6 ui-monospace,Menlo,monospace;overflow-x:auto;color:var(--blue)}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:30px;border-top:1px solid var(--ink)}.next button{min-height:48px;display:flex;align-items:center;gap:8px}.next button:hover{color:var(--blue)}
+#stage{position:relative;overflow:hidden;touch-action:none;cursor:grab}#stage.drag{cursor:grabbing}
+canvas{display:block;position:absolute;inset:0}
+#labels{position:absolute;inset:0;pointer-events:none}
+.label{position:absolute;left:0;top:0;pointer-events:auto;white-space:nowrap;background:var(--paper);padding:3px 7px;font-weight:500;font-size:15px;line-height:1.2}
+.l1{font-size:17px}.label:hover,.lit{color:var(--blue)}
+.zoom{position:absolute;right:16px;top:16px;display:flex;background:var(--paper);border:1px solid var(--ink)}
+.zoom button{width:44px;height:44px;display:grid;place-items:center}.zoom button+button{border-left:1px solid var(--ink)}.zoom button:hover{background:var(--ink);color:var(--paper)}
+#wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--soft)}
+#probe{position:absolute;visibility:hidden;background:var(--paper);color:var(--ink);border-top:1px solid var(--blue)}
+@media(max-width:760px){body{grid-template-columns:none;grid-template-rows:minmax(0,1fr) 45%}#side{order:2;border-right:0;border-top:1px solid var(--ink);padding:16px 18px}h1{font-size:28px}#menu h1{font-size:24px}#story .lead{font-size:15px;margin-top:6px}#name{display:none}#run{overflow-y:auto}#scroll{flex:none;overflow:visible}#run{scrollbar-width:none}#run:has(.on) #say{display:none}#data span:not(.hl),#data:not(:has(.hl)){display:none}#deeds li:not(.on){display:none}#deeds{border:0;margin-top:8px}#deeds .on::before{display:none}#deeds button{padding:0}#say{font-size:14px;color:var(--soft);margin:0}#data h2{margin-top:10px}
+#tabs{display:flex;gap:18px;overflow-x:auto;border:0;margin:8px 0 0;scrollbar-width:none}#tabs button{width:auto;flex:none;border:0;white-space:nowrap}.lead{font-size:16px;margin-top:8px}.label{font-size:14px;padding:2px 5px}.zoom{right:10px;top:10px;bottom:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/"}}</script>
+</head>
+<body>
+<aside id="side">
+  <section id="story">
+    <div id="menu">
+      <h1>How Caisson works</h1>
+      <p class="lead" id="plain"></p><p class="hint">This is the design. Nothing is released yet.</p><h2>Play a story</h2>
+      <div id="tabs" role="group" aria-label="Play a story"></div>
+      <h2>The eight parts</h2><p class="hint">Scroll or pinch on a building to go inside.</p><div class="kids" id="whole"></div>
+      <h2>Why the name</h2>
+      <p>A caisson is a large sealed chamber that lets people work on the bed of a river. It is lowered to the bottom, and compressed air keeps the water out. The crew goes in through an airlock and builds the foundation of a bridge in the dry.</p>
+      <p>Production is the riverbed. The container is the chamber, the gate is the airlock, and the agent works inside without letting the river in. The word is French for a large box, and goes back to the Latin capsa, a box.</p>
+      <h2>Follow the build</h2>
+      <p class="links"><a href="https://github.com/danieltamas/caisson">Code on GitHub</a><a href="https://github.com/danieltamas/caisson/blob/main/docs/PLAN.md">Build plan</a><a href="https://github.com/danieltamas/caisson/blob/main/docs/THREAT-MODEL.md">Threat model</a></p>
+      <p class="hint">Made by Daniel Tamas.</p>
+    </div>
+    <div id="run" hidden>
+      <div class="top"><button id="all">All stories</button><span id="count"></span></div>
+      <div id="scroll"><h1 id="name"></h1><p id="say"></p><ol id="deeds"></ol></div>
+      <div id="data"></div>
+    </div>
+    <div class="ctl"><button id="play"></button>
+      <button id="prev" aria-label="Previous action"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="next" aria-label="Next action"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button id="look">Look inside</button></div>
+  </section>
+  <section id="note" hidden></section>
+</aside>
+<main id="stage"><p id="wait">Drawing the harbour</p><noscript>This drawing needs JavaScript. The same content is in the README on GitHub.</noscript><div id="labels"></div><div id="tag" hidden></div><p id="see" hidden></p>
+  <div class="zoom"><button id="out" aria-label="Go up one level"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="home" aria-label="Show everything"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+</main>
+<div id="probe"></div>
+<script src="map/content.js"></script>
+<script src="map/beats.js"></script>
+<script src="map/plain.js"></script>
+<script type="module" src="map/app.js"></script>
+</body>
+</html>

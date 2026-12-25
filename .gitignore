@@ -1,0 +1,6 @@
+.local/
+.remember/
+target/
+dist/
+.DS_Store
+.worktrees/
