@@ -10,14 +10,14 @@ Every claim here is a design target. A claim becomes a fact when the test beside
 **Agents do the work. They cannot approve a production deploy, read a secret, change their own limits or
 reach another service.**
 
-Caisson does not promise that the approved code is good. A person can approve a harmful release.
+Shiplocked does not promise that the approved code is good. A person can approve a harmful release.
 
 ## Words
 
 | Word | Meaning |
 |---|---|
 | Box | A Linux server that runs services. |
-| Box program | The Caisson program on the box. Its root part is `caissond`. |
+| Box program | The Shiplocked program on the box. Its root part is `shiplockd`. |
 | Order | A signed text that allows one action, once, on one box. |
 | Signing key | A key of one person. It cannot be copied out of the device. |
 | Agent key | A key of an agent. It can prepare a release and cannot approve one. |
@@ -51,15 +51,15 @@ A name, a path or an identity that a caller sends is a claim. The box looks it u
 
 | Rule | Enforced at | Test that proves it |
 |---|---|---|
-| Only a person approves production | `caissond`, from the role beside the key | An order with an agent key is refused |
-| An order works once | `caissond` writes the order number before it acts | The same order sent twice runs once |
-| An order works on one box | `caissond`, from its own name | An order for box A is refused on box B |
-| An order expires | `caissond`, from its own clock | An order past its end time is refused |
-| Nobody overwrites a newer deploy | `caissond`, from the running version | An order that names an old version is refused |
-| A removed person cannot act | `caissond`, from the newest member list | An old member list does not replace a newer one |
-| Only the approved image runs | `caissond` calculates the digest itself | One changed byte stops the deploy |
-| The repo cannot widen its rights | `caissond` compares the needs with the approved needs | A new address without approval stops the deploy |
-| The repo cannot reach the host | `caissond` has no operation for it | Privileged mode, a Docker socket and a host path are all refused |
+| Only a person approves production | `shiplockd`, from the role beside the key | An order with an agent key is refused |
+| An order works once | `shiplockd` writes the order number before it acts | The same order sent twice runs once |
+| An order works on one box | `shiplockd`, from its own name | An order for box A is refused on box B |
+| An order expires | `shiplockd`, from its own clock | An order past its end time is refused |
+| Nobody overwrites a newer deploy | `shiplockd`, from the running version | An order that names an old version is refused |
+| A removed person cannot act | `shiplockd`, from the newest member list | An old member list does not replace a newer one |
+| Only the approved image runs | `shiplockd` calculates the digest itself | One changed byte stops the deploy |
+| The repo cannot widen its rights | `shiplockd` compares the needs with the approved needs | A new address without approval stops the deploy |
+| The repo cannot reach the host | `shiplockd` has no operation for it | Privileged mode, a Docker socket and a host path are all refused |
 | A secret is never stored open | The vault | A search of the disk, `docker inspect` and the logs finds no test secret |
 | A service cannot send data anywhere | The outgoing filter | A request to an address outside the list fails and is recorded |
 
@@ -73,7 +73,7 @@ It has the same user account as the person on the same computer. It can run any 
 start the CLI. It has no signing key and no shell on the box.
 
 - It can prepare a harmful release. The person sees the summary before the touch.
-- It can replace the `caisson` program in the home folder. **This is open point 1.**
+- It can replace the `shiplocked` program in the home folder. **This is open point 1.**
 
 ### 2. A hostile package in the build
 
@@ -103,7 +103,7 @@ an order.
 
 They change or remove a receipt. The consistency proof against the published root fails.
 
-## What Caisson does not stop
+## What Shiplocked does not stop
 
 - A person who approves a harmful release.
 - Root on the box. It can read the secrets of every service there.
@@ -119,6 +119,7 @@ U0 and the spikes in the plan must answer each one.
    person saw. An agent with the same user account can replace the CLI and show a false summary.
    Candidates: a separate signed approver app, installed by an administrator; a second device, such as a
    phone; a hardware security key together with a summary that the box creates.
+   The touch must unlock the signing key. A helper that only answers yes or no is not enough.
 2. **The key type.** The security chip of a Mac signs with P-256 only. The order format must accept P-256
    from day one, and Ed25519 for boxes.
 3. **A box without a security chip.** The box key is then a file that only root can read. The setup must
@@ -136,9 +137,9 @@ U0 and the spikes in the plan must answer each one.
 ## Rules for the code
 
 - Fail closed. An error, a timeout, an old value or an unknown value is a refusal.
-- `caissond` opens no network port and does not talk to the internet. A separate program without root
+- `shiplockd` opens no network port and does not talk to the internet. A separate program without root
   carries the bytes and hands them over through a local socket.
-- `caissond` never runs a shell, a script or a compose file from outside.
+- `shiplockd` never runs a shell, a script or a compose file from outside.
 - Every input has a maximum size and a strict format. An unknown field is a refusal.
 - No secret in an argument, a log, an error message or a file.
 - Use established cryptography libraries. Do not write a new primitive or a new tree format.

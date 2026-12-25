@@ -1,8 +1,8 @@
-# Caisson: instructions for agents
+# Shiplocked: instructions for agents
 
-Caisson is an open source (MIT) deploy tool: a CLI, a small program on each server and a relay. An agent
+Shiplocked is an open source (Apache-2.0) deploy tool: a CLI, a small program on each server and a relay. An agent
 prepares a release, a person approves it with one touch, and the server checks the approval and does the
-work. Owner: Daniel Tamas. Repo: github.com/danieltamas/caisson.
+work. Owner: Daniel Tamas. Repo: github.com/danieltamas/shiplocked.
 
 ## Start here
 
@@ -18,13 +18,13 @@ work. Owner: Daniel Tamas. Repo: github.com/danieltamas/caisson.
 - Someone other than the author of the code writes the acceptance tests. Fix a red test in the code.
 - Never connect to a real server from a test. The acceptance run creates its own virtual machine.
 - Never create, read or print a real secret. The owner enters them.
-- The four assumed rules A1 to A4 in the plan are open. Ask the owner before you build on one.
+- The owner decided the four rules A1 to A4 in the plan on 2026-12-25. Do not change one without the owner.
 - Files have 500 lines at most. Plain ASCII punctuation. English only.
 - Commit and push only when the owner asks. No co-author lines and no tool attribution.
 
 ## The page
 
-`docs/` is the web root of caisson.danieltamas.com (GitHub Pages, branch `main`, folder `/docs`). No build step.
+`docs/` is the web root of danieltamas.github.io/shiplocked (GitHub Pages, branch `main`, folder `/docs`). No build step.
 
 | File | Holds |
 |---|---|

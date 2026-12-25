@@ -1,26 +1,26 @@
-# Caisson plan
+# Shiplocked plan
 
 ## What it is
 
-Caisson is a CLI, a small program on each server and a relay between them. An agent prepares a release. A
+Shiplocked is a CLI, a small program on each server and a relay between them. An agent prepares a release. A
 person approves it with one touch. The server checks that approval and does the work itself.
 
-One command, `caisson deploy`, replaces the copied deploy script, the environment file on the laptop and
+One command, `shiplocked deploy`, replaces the copied deploy script, the environment file on the laptop and
 the shared deploy token.
 
-The [map](https://danieltamas.github.io/caisson) shows every part. The rules for safety are in
+The [map](https://danieltamas.github.io/shiplocked) shows every part. The rules for safety are in
 [THREAT-MODEL.md](THREAT-MODEL.md). The border between free and paid is in [OPEN-CORE.md](OPEN-CORE.md).
 
 ## Complete when
 
-Caisson 0.1.0 is published on GitHub, and one real service of the owner runs on it. Then:
+Shiplocked 0.1.0 is published on GitHub, and one real service of the owner runs on it. Then:
 
-- `caisson deploy` releases that service with one touch and no environment file.
+- `shiplocked deploy` releases that service with one touch and no environment file.
 - An agent runs the same command, stops at the approval and cannot pass it.
 - A search of the box, the laptop and the logs finds no readable production secret.
 - A restart of the box brings the service back without a person.
 - A release that fails its live check goes back to the old version by itself.
-- `caisson verify` proves the history offline, and finds one changed byte.
+- `shiplocked verify` proves the history offline, and finds one changed byte.
 
 ## Measured by
 
@@ -57,15 +57,16 @@ Caisson 0.1.0 is published on GitHub, and one real service of the owner runs on 
 | D7 | Tree format of RFC 6962 for the log | It is proven in web certificates. Do not invent one |
 | D8 | The box program and the network program are separate | The part with root never reads the internet |
 | D9 | Free and paid code are in separate repositories | See OPEN-CORE.md |
+| D10 | Apache-2.0 for this repository | It adds a patent grant, which companies often ask for |
 
-Four rules came from the design work and are not confirmed by the owner:
+The owner accepted these four rules on 2026-12-25:
 
-| # | Assumed rule | If it is wrong |
+| # | Rule | Built in |
 |---|---|---|
-| A1 | The box marks an order as used before it starts. A crash halfway needs a new approval | U4 changes |
-| A2 | Migrations use their own database login | U6 changes |
-| A3 | After a restart, services start without the relay. New orders wait for the newest member list | U9 changes |
-| A4 | A failed deploy moves visitors back and leaves the database migrated. Only a person restores a backup | U7 changes |
+| A1 | The box marks an order as used before it starts. A crash halfway needs a new approval | U4 |
+| A2 | Migrations use their own database login | U6 |
+| A3 | After a restart, services start without the relay. New orders wait for the newest member list | U9 |
+| A4 | A failed deploy moves visitors back and leaves the database migrated. Only a person restores a backup | U7 |
 
 ## Layout
 
@@ -77,24 +78,48 @@ Each unit is one branch and one pull request. A unit starts when the units it de
 | U1 Four spikes | U0 | `spikes/`, removed after the answers are written | 0.1 |
 | U2 Skeleton | U0 | Workspace, `scripts/`, CI, `AGENTS.md` | 0.1 |
 | U3 Protocol | U1, U2 | `crates/proto`, `docs/PROTOCOL.md` | 0.1 |
-| U4 Gate | U3 | `crates/caissond`: checks, order ledger, receipts | 0.1 |
-| U5 Vault and launcher | U3 | `crates/vault`, `crates/launch`, `caisson secret` | 0.1 |
-| U6 Service and data | U4, U5 | `caissond`: container, network, Postgres, outgoing filter | 0.1 |
-| U7 Deploy operations | U6 | `caissond`: image, backup, migrate, swap, live check, rollback | 0.1 |
+| U4 Gate | U3 | `crates/shiplockd`: checks, order ledger, receipts | 0.1 |
+| U5 Vault and launcher | U3 | `crates/vault`, `crates/launch`, `shiplocked secret` | 0.1 |
+| U6 Service and data | U4, U5 | `shiplockd`: container, network, Postgres, outgoing filter | 0.1 |
+| U7 Deploy operations | U6 | `shiplockd`: image, backup, migrate, swap, live check, rollback | 0.1 |
 | U8 CLI and approver | U3 | `crates/cli`: setup, deploy, summary, touch, watch | 0.1 |
-| U14 Log and proofs, local | U4 | `crates/log`, `caisson verify` | 0.1 |
+| U14 Log and proofs, local | U4 | `crates/log`, `shiplocked verify` | 0.1 |
 | U15 Release 0.1.0 | U4 to U8, U14 | Installer, Homebrew tap, README, attack list, first real service | 0.1 |
 | U9 Relay | U15 | `crates/relay`, `crates/connector` | 0.2 |
 | U10 Teams | U9 | Invite, matching words, roles, remove, second approver | 0.2 |
 | U11 GitHub | U10 | Prepare from an action, suspend on lost access | 0.2 |
 | U12 Agents and preview | U15 | Agent keys, preview copies, a local MCP server | 0.2 |
-| U13 Import and Redis | U15 | Import from environment files and Infisical, Redis, more frameworks | 0.2 |
+| U13 Import and Redis | U15 | Import from environment files, Infisical and Cloak, Redis, more frameworks | 0.2 |
 | U16 Published root | U14, U9 | A regular copy of the signed root outside | 0.2 |
 | U17 Outside review | all above | Security review by a third party, then 1.0 | 1.0 |
 | U18 Paid control server | U17 and the gate in OPEN-CORE.md | A separate private repository | after 1.0 |
 
 The shortest path to a working demo is U0, U1, U2, U3, U4, U5, U6, U7, U8.
 U5, U8 and U14 can run beside U4 and U6, because they touch other crates.
+
+## Parts from Cloak
+
+[Cloak](https://github.com/danieltamas/cloak) keeps `.env` secrets away from agents on a laptop. It is by the
+same author and also in Rust. Copy these parts and their tests, then change them as the table says.
+
+| Part of Cloak | Use in Shiplocked | Change | Unit |
+|---|---|---|---|
+| `envparser.rs` | Read `.env.example` and old environment files | None expected | U8, U13 |
+| `detector.rs` | Sort names into secrets and normal settings | A name that it does not know counts as a secret | U8, U13 |
+| `sandbox.rs` | Safe test values for the test start and for previews | Databases point to the preview copy | U7, U12 |
+| `recovery.rs` | The recovery key that a person can type | 128 bits or more, and a check digit for typing errors | U5 |
+| Known test values for each format | The same bytes in every implementation | None | U3 |
+| The vault of a project | `shiplocked secret import --from cloak` | Only a person can run it. The values go to the box encrypted | U13 |
+
+Do not copy these parts:
+
+- **A touch that answers yes or no.** The touch must unlock the signing key itself. A yes or no can be faked by
+  another program of the same user.
+- **An open door when a file is missing.** A missing key, list or setting is a refusal.
+- **A helper that is compiled on the laptop.** The approver is a signed program.
+- **A write without a flush to disk.** The order ledger must survive a power cut (S4).
+
+A key that the Mac protects with a touch can need a paid Apple Developer ID. S1 must find out.
 
 ## Units
 
@@ -113,7 +138,7 @@ no good answer, stop. The promise of the product depends on it.**
 
 | Spike | Question | Passes when |
 |---|---|---|
-| S1 Trusted approval | Can a person see the true order when an agent uses the same account? | A replaced CLI cannot get a signature for an order that the person did not see |
+| S1 Trusted approval | Can a person see the true order when an agent uses the same account? | A replaced CLI or helper cannot get a signature for an order that the person did not see |
 | S2 Launcher | Can the app get its secrets without a trace? | The test secret is not in `docker inspect`, the image, the arguments or a file on disk |
 | S3 Outgoing filter | Can the box allow a name and block the rest? | `api.stripe.com` works, a second name on the same address fails, a raw address fails |
 | S4 Power loss | Does the order ledger survive a crash? | 1000 random stops lead to 0 orders that run twice |
@@ -124,7 +149,7 @@ Accept:
 - `scripts/check.sh` runs format, lint, tests, the 500-line limit and the ASCII check.
 - CI runs the same script and nothing else.
 - Every dependency is pinned. `cargo deny` blocks an unknown licence and a known flaw.
-- `crates/proto` and `crates/caissond` forbid `unsafe`.
+- `crates/proto` and `crates/shiplockd` forbid `unsafe`.
 
 ### U3 Protocol
 
@@ -143,12 +168,12 @@ Accept:
 - Each failed check gives a refusal with its reason and a signed receipt.
 - The order number is on disk before the first operation starts.
 - A clock that is not synchronised is a refusal.
-- `caissond` listens on one local socket. A scan of the box finds no new open port.
+- `shiplockd` listens on one local socket. A scan of the box finds no new open port.
 
 ### U5 Vault and launcher
 
 Accept:
-- `caisson secret set` shows nothing, writes no history and sends only encrypted bytes.
+- `shiplocked secret set` shows nothing, writes no history and sends only encrypted bytes.
 - No command prints a value. A test reads the command list and proves it.
 - Every secret is also encrypted for the recovery key. A new box opens the copy with that key.
 - A missing secret stops the start and gives its name.
@@ -176,8 +201,8 @@ Accept:
 ### U8 CLI and approver
 
 Accept:
-- `caisson setup` on a new Mac and a new box needs no manual file edit.
-- The first `caisson deploy` asks for the box, the domain and the missing secrets. The second asks nothing.
+- `shiplocked setup` on a new Mac and a new box needs no manual file edit.
+- The first `shiplocked deploy` asks for the box, the domain and the missing secrets. The second asks nothing.
 - The summary shows the commit, the box, the image, the database changes and the new rights.
 - Without a person, the command prints what is missing and exits with its own code. It never waits forever.
 - Every command has `--json` with a stable format, for agents.
@@ -195,7 +220,7 @@ Accept:
 Accept:
 - An invite code works once and for 24 hours.
 - A relay that swaps the key of the new person causes different words on the two screens.
-- `caisson remove` succeeds only when every box has signed for the new list.
+- `shiplocked remove` succeeds only when every box has signed for the new list.
 - A project can require a second person. One person with two keys does not count as two.
 
 ### U11 GitHub
@@ -222,7 +247,7 @@ Accept:
 ### U14 Log and proofs, local
 
 Accept:
-- `caisson verify` works without a network and without trust in the box that wrote the log.
+- `shiplocked verify` works without a network and without trust in the box that wrote the log.
 - It finds a changed, a removed and a reordered receipt.
 - It proves that a new log extends an old one.
 - The log holds no secret value and no personal data.
@@ -241,7 +266,7 @@ Accept: a changed copy of the log does not match the root that was stored outsid
 
 ### U17 Outside review
 
-Accept: a third party reviews the protocol, `caissond`, the vault and the approver. No serious finding is
+Accept: a third party reviews the protocol, `shiplockd`, the vault and the approver. No serious finding is
 open. The report is public.
 
 ### U18 Paid control server
@@ -268,9 +293,6 @@ is open with the review result; or stop after 40 turns; or stop when every remai
 
 ## Open decisions for the owner
 
-1. The four assumed rules A1 to A4.
-2. The licence: MIT now, or Apache-2.0 before the first outside contribution.
-3. The first real service for U15.
-4. The package name. `caisson` is taken on crates.io, npm and PyPI. Homebrew is free, and a tap avoids the
-   problem. Two small projects on GitHub also use the name, one for coding agents and one for macOS
-   workspaces. Check trademarks before you buy a domain.
+1. The first real service for U15.
+2. A trademark search for the name Shiplocked, before you buy a domain.
+3. An Apple Developer ID, if S1 shows that the approver needs one.

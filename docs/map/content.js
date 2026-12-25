@@ -25,21 +25,21 @@ const people = n('people', 'People', 'Approve with one touch', 'People decide wh
     open: ['How the approval prompt shows what you are signing, so nobody can swap the request.'] }),
   n('invite', 'Invite someone', 'A code, matching words, a touch', 'The invite code only lets a person ask to join. An owner still confirms who they are.', { flow: 1, kids: [
     n('inv-code', 'Create a code', 'One use, 24 hours', 'The owner creates an invite for one role in one project.', {
-      code: 'caisson invite ana --role deployer', how: ['The code works once.', 'It expires after 24 hours.', 'It is tied to one project and one role.'],
+      code: 'shiplocked invite ana --role deployer', how: ['The code works once.', 'It expires after 24 hours.', 'It is tied to one project and one role.'],
       stop: ['An old code found in a chat being used later.'] }),
     n('inv-accept', 'Accept', 'Key made on their device', 'The teammate accepts, and their own device creates their key.', {
-      code: 'caisson accept K7QF-...', how: ['The device creates a new key pair.', 'Only the public half is sent.', 'The private half never leaves the device.'],
+      code: 'shiplocked accept K7QF-...', how: ['The device creates a new key pair.', 'Only the public half is sent.', 'The private half never leaves the device.'],
       stop: ['You ever having to send someone a password or key.'] }),
     n('inv-words', 'Match words', 'By call or in person', 'Both screens show the same three words when nobody has swapped the key on the way.', {
-      code: 'river-copper-moon', how: ['Caisson turns the new public key into three words.', 'You compare them by call or in person.', 'Do not use the chat where you sent the code.'],
+      code: 'river-copper-moon', how: ['Shiplocked turns the new public key into three words.', 'You compare them by call or in person.', 'Do not use the chat where you sent the code.'],
       stop: ['A thief who stole the code joining in place of your teammate.'],
       open: ['How many words are needed for enough strength.'] }),
     n('inv-touch', 'Owner touch', 'Signs a new list', 'Your touch signs a new member list that includes the teammate.', {
-      how: ['The list gets a higher version number.', 'It is sent to every box of the project.', 'The teammate can now run caisson deploy.'],
+      how: ['The list gets a higher version number.', 'It is sent to every box of the project.', 'The teammate can now run shiplocked deploy.'],
       stop: ['The relay or GitHub adding someone: neither can sign the list.'] }),
   ] }),
   n('remove', 'Remove someone', 'Confirmed by every box', 'Removing a person is finished only when every box says it has the new list.', { flow: 1, kids: [
-    n('rem-sign', 'Sign new list', 'Without that person', 'The owner signs a new member list.', { code: 'caisson remove ana', how: ['The list gets a higher version number.', 'Their waiting deploys are cancelled.'] }),
+    n('rem-sign', 'Sign new list', 'Without that person', 'The owner signs a new member list.', { code: 'shiplocked remove ana', how: ['The list gets a higher version number.', 'Their waiting deploys are cancelled.'] }),
     n('rem-boxes', 'Boxes confirm', 'Offline ones shown', 'Each box answers with a signed confirmation.', {
       how: ['The command lists each box as confirmed or waiting.', 'A box that was offline must get the latest list before it accepts any order.'],
       fail: ['If the relay hides the new list, the missing confirmation shows it.'] }),
@@ -47,44 +47,44 @@ const people = n('people', 'People', 'Approve with one touch', 'People decide wh
       how: ['Change only the secrets that person entered themselves.'], fail: ['If they shipped suspicious code, change the secrets that service could read.'] }),
   ] }),
   n('github-role', 'GitHub', 'Can remove, never add', 'GitHub helps with convenience but holds no power over production.', {
-    how: ['Caisson can suggest teammates from the repo.', 'Losing repo access can suspend a member.', 'Owners are warned, not suspended.', 'A GitHub button can prepare a release; a person still approves it.'],
+    how: ['Shiplocked can suggest teammates from the repo.', 'Losing repo access can suspend a member.', 'Owners are warned, not suspended.', 'A GitHub button can prepare a release; a person still approves it.'],
     stop: ['A compromised workflow deploying by itself.', 'A GitHub problem locking out the owners.'] }),
 ] });
 
 const agent = n('agent', 'Agent', 'Does the work, never sees secrets', 'Agents can do nearly all of the work. The limits are enforced by the box, not by instructions to the agent.', { kids: [
   n('agent-prepare', 'Prepare a release', 'Build, test, summarise', 'The agent runs the same command as you and stops where a person is needed.', {
-    code: 'caisson deploy', how: ['Checks that everything is ready.', 'Builds the pushed commit and tests that it starts.', 'Sends you the summary to approve.', 'Continues after your touch: watches the deploy and reports.'] }),
+    code: 'shiplocked deploy', how: ['Checks that everything is ready.', 'Builds the pushed commit and tests that it starts.', 'Sends you the summary to approve.', 'Continues after your touch: watches the deploy and reports.'] }),
   n('agent-preview', 'Deploy to preview', 'No approval needed', 'A separate copy of the service for trying changes.', {
     how: ['Uses test secrets and test data.', 'Has its own database and network.', 'Cannot reach production.'], stop: ['Experiments touching real customers.'] }),
   n('agent-request', 'Request a secret', 'By name only', 'The agent names what is missing. You supply the value.', {
-    code: 'caisson secret request shop STRIPE_KEY', how: ['You get a request with the service and the secret name.', 'You paste the value and touch.', 'The agent learns only that it is now set.'], stop: ['Secrets ending up in a chat or an agent log.'] }),
+    code: 'shiplocked secret request shop STRIPE_KEY', how: ['You get a request with the service and the secret name.', 'You paste the value and touch.', 'The agent learns only that it is now set.'], stop: ['Secrets ending up in a chat or an agent log.'] }),
   n('agent-blocked', 'What it cannot do', 'Refused by the box', 'These are refused even if someone tricks the agent.', {
     stop: ['Approving a production deploy.', 'Reading a secret value.', 'Changing its own limits.', 'Changing the target box, domain or members.', 'Reaching another service.'],
     fail: ['This holds only if agents have no general SSH or Docker access to production. That access must go.'] }),
-  n('agent-risk', 'What can still go wrong', 'Code is still code', 'No system removes all risk. Caisson limits the damage, records it and makes recovery quick.', {
+  n('agent-risk', 'What can still go wrong', 'Code is still code', 'No system removes all risk. Shiplocked limits the damage, records it and makes recovery quick.', {
     how: ['An agent can write a bug that deletes data.', 'Code can misuse a secret while the app runs.', 'Data can leave through an address you allowed.'],
     stop: ['The damage spreading beyond one service.', 'A deploy without a record.'] }),
 ] });
 
 const repo = n('repo', 'Repo', 'Says what the app needs', 'The repo describes the app. It never says where the app runs, and it never holds a secret.', { kids: [
-  n('toml', 'caisson.toml', 'One small file', 'Caisson writes this file on the first deploy. You commit it.', { kids: [
-    n('toml-name', 'Name', 'Which service this is', 'Links the repo to a service that Caisson already knows.', { code: 'name = "shop"', how: ['A teammate clones the repo and the CLI finds the right service.'], stop: ['A copied file giving access: the name is only a label, not a permission.'] }),
+  n('toml', 'shiplocked.toml', 'One small file', 'Shiplocked writes this file on the first deploy. You commit it.', { kids: [
+    n('toml-name', 'Name', 'Which service this is', 'Links the repo to a service that Shiplocked already knows.', { code: 'name = "shop"', how: ['A teammate clones the repo and the CLI finds the right service.'], stop: ['A copied file giving access: the name is only a label, not a permission.'] }),
     n('toml-run', 'Port and health', 'How to know it is alive', 'Where the app listens and which page proves that it works.', { code: 'port = 3000\nhealth = "/robots.txt"', how: ['Used for the test start, the swap and the live check.'] }),
-    n('toml-needs', 'Needs', 'Database, Redis', 'The app asks for a kind of service. The box creates and connects it.', { code: 'needs = ["postgres", "redis"]', how: ['Caisson creates a separate login for this app.', 'The connection details arrive as normal env vars.'] }),
+    n('toml-needs', 'Needs', 'Database, Redis', 'The app asks for a kind of service. The box creates and connects it.', { code: 'needs = ["postgres", "redis"]', how: ['Shiplocked creates a separate login for this app.', 'The connection details arrive as normal env vars.'] }),
     n('toml-secrets', 'Secret names', 'Names, never values', 'The list of secrets that must exist before a deploy can start.', { code: 'secrets = ["STRIPE_KEY", "NUXT_AUTH_SECRET"]', how: ['A missing one stops the deploy and is named.'], stop: ['An app starting with silently empty settings.'] }),
-    n('toml-files', 'Files', 'What must survive a deploy', 'A named folder that stays when the container is replaced.', { code: 'volumes = ["uploads:/data/uploads"]', how: ['Caisson chooses the real place on the box.'], stop: ['A repo asking for any folder on the server, such as the system files.'] }),
+    n('toml-files', 'Files', 'What must survive a deploy', 'A named folder that stays when the container is replaced.', { code: 'volumes = ["uploads:/data/uploads"]', how: ['Shiplocked chooses the real place on the box.'], stop: ['A repo asking for any folder on the server, such as the system files.'] }),
     n('toml-allow', 'Allowed addresses', 'Everything else blocked', 'The outside services this app may contact.', { code: 'allow = ["api.stripe.com"]', how: ['A new address appears highlighted in the approval summary.', 'An owner must approve wider access.'], stop: ['Stolen data being sent to an unknown server.'] }),
   ] }),
-  n('repo-code', 'Code and Dockerfile', 'How to build it', 'Normal project files. Caisson can create a Dockerfile for frameworks it knows.', {
-    how: ['Caisson detects the framework, port and needs.', 'It reads .env.example for the secret names.', 'It asks you only for what it cannot find.'], open: ['Start with Nuxt and Node only. Promising any app is where simplicity would break.'] }),
-  n('repo-commit', 'Pushed commit', 'Only what is on the branch', 'Caisson ships an exact commit from the release branch, never your unsaved files.', {
+  n('repo-code', 'Code and Dockerfile', 'How to build it', 'Normal project files. Shiplocked can create a Dockerfile for frameworks it knows.', {
+    how: ['Shiplocked detects the framework, port and needs.', 'It reads .env.example for the secret names.', 'It asks you only for what it cannot find.'], open: ['Start with Nuxt and Node only. Promising any app is where simplicity would break.'] }),
+  n('repo-commit', 'Pushed commit', 'Only what is on the branch', 'Shiplocked ships an exact commit from the release branch, never your unsaved files.', {
     how: ['The commit must be pushed.', 'You can allow only reviewed commits from main.'], stop: ['Something on one laptop reaching production without a trace.'] }),
 ] });
 
-const cli = n('cli', 'Caisson CLI', 'The only tool you use', 'One command for everything. It asks once, remembers the answers in Caisson, and works the same for everyone.', { kids: [
-  n('cli-setup', 'Setup', 'Once per account', 'Creates your key and connects your first box.', { code: 'caisson setup', how: ['Create your signing key.', 'Create the offline recovery key and store it somewhere safe.', 'Run the installer on a box and confirm its key.', 'Optionally connect your DNS provider.'] }),
+const cli = n('cli', 'Shiplocked CLI', 'The only tool you use', 'One command for everything. It asks once, remembers the answers in Shiplocked, and works the same for everyone.', { kids: [
+  n('cli-setup', 'Setup', 'Once per account', 'Creates your key and connects your first box.', { code: 'shiplocked setup', how: ['Create your signing key.', 'Create the offline recovery key and store it somewhere safe.', 'Run the installer on a box and confirm its key.', 'Optionally connect your DNS provider.'] }),
   n('cli-deploy', 'Deploy', 'The everyday command', 'The whole release in one command. Nothing changes in production before your touch.', { flow: 1, kids: [
-    n('dep-ask', 'Ask once', 'First time only', 'A new project has no target yet, so Caisson asks for it.', { code: 'Box?         > my-server\nDomain?      > shop.example\nSTRIPE_KEY?  > ********', how: ['The box, the domain and the secrets go to Caisson\'s store.', 'The app\'s needs go to caisson.toml.', 'Later deploys skip this step.'] }),
+    n('dep-ask', 'Ask once', 'First time only', 'A new project has no target yet, so Shiplocked asks for it.', { code: 'Box?         > my-server\nDomain?      > shop.example\nSTRIPE_KEY?  > ********', how: ['The box, the domain and the secrets go to Shiplocked\'s store.', 'The app\'s needs go to shiplocked.toml.', 'Later deploys skip this step.'] }),
     n('dep-ready', 'Ready check', 'Before any work', 'Finds problems early, while nothing has changed.', { how: ['The commit is pushed.', 'The box is connected and has enough disk space.', 'Every named secret exists.', 'No other deploy of this service is running.'], fail: ['It names what is missing and stops.'] }),
     n('dep-build', 'Build and test', 'No production secrets', 'The builder makes the image and starts it once as a test.', { how: ['See Builder for each step.', 'The result is one exact image with a fingerprint.'] }),
     n('dep-summary', 'Summary', 'What you approve', 'A short, readable list of what will change.', { code: 'shop  9e06f23 -> my-server\ndatabase   1 new column\naccess     no change\nreplaces   41de75b', how: ['Shows the commit, the box and the database changes.', 'Highlights new permissions.', 'Flags migrations that delete or rename things.'], stop: ['Approving something you did not expect.'] }),
@@ -92,12 +92,12 @@ const cli = n('cli', 'Caisson CLI', 'The only tool you use', 'One command for ev
     n('dep-watch', 'Watch', 'Live until finished', 'The CLI shows each step on the box and the final result.', { how: ['The box finishes or rolls back by itself if your connection drops.', 'The result is signed by the box.'] }),
   ] }),
   n('cli-secrets', 'Secrets', 'Write, never read', 'Secrets are encrypted on your device for one box. There is no command that shows a value.', { kids: [
-    n('sec-set', 'Set', 'Paste and touch', 'Enter a value from an outside service.', { code: 'caisson secret set shop STRIPE_KEY', how: ['You paste into a hidden prompt.', 'Your device encrypts it for the target box.', 'It is also encrypted to the offline recovery key.', 'Your touch signs the change.'], stop: ['The value appearing in the command history.'] }),
-    n('sec-generate', 'Generate', 'Seen by nobody', 'For passwords that no person needs to know.', { code: 'caisson secret generate shop AUTH_SECRET', how: ['The box creates a strong value.', 'It stays on the box and is given only to the service.'], open: ['How generated values reach the recovery copy.'] }),
-    n('sec-import', 'Import', 'Move from Infisical', 'A one-time move for existing projects.', { code: 'caisson secret import shop --from infisical', how: ['You run it, not an agent.', 'Values are encrypted on your device straight away.', 'Caisson compares names, so nothing is forgotten.'] }),
-    n('sec-replace', 'Replace', 'New value, new restart', 'Change a value without reading the old one.', { how: ['Set it again.', 'Caisson restarts the service safely.', 'The log records the name and the person, never the value.'] }),
+    n('sec-set', 'Set', 'Paste and touch', 'Enter a value from an outside service.', { code: 'shiplocked secret set shop STRIPE_KEY', how: ['You paste into a hidden prompt.', 'Your device encrypts it for the target box.', 'It is also encrypted to the offline recovery key.', 'Your touch signs the change.'], stop: ['The value appearing in the command history.'] }),
+    n('sec-generate', 'Generate', 'Seen by nobody', 'For passwords that no person needs to know.', { code: 'shiplocked secret generate shop AUTH_SECRET', how: ['The box creates a strong value.', 'It stays on the box and is given only to the service.'], open: ['How generated values reach the recovery copy.'] }),
+    n('sec-import', 'Import', 'Move from Infisical', 'A one-time move for existing projects.', { code: 'shiplocked secret import shop --from infisical', how: ['You run it, not an agent.', 'Values are encrypted on your device straight away.', 'Shiplocked compares names, so nothing is forgotten.'] }),
+    n('sec-replace', 'Replace', 'New value, new restart', 'Change a value without reading the old one.', { how: ['Set it again.', 'Shiplocked restarts the service safely.', 'The log records the name and the person, never the value.'] }),
   ] }),
-  n('cli-verify', 'Verify', 'For auditors, offline', 'Checks the audit log without trusting the server that stored it.', { code: 'caisson verify shop.log', how: ['Checks every signature.', 'Checks that no record is missing or changed.'] }),
+  n('cli-verify', 'Verify', 'For auditors, offline', 'Checks the audit log without trusting the server that stored it.', { code: 'shiplocked verify shop.log', how: ['Checks every signature.', 'Checks that no record is missing or changed.'] }),
   n('cli-web', 'Web interface', 'Later, on your device', 'The same functions in a browser, served from your own computer first.', { how: ['Shows services, requests and history.', 'Encrypts secrets on your device.'], stop: ['A hacked website stealing what you paste.'], open: ['Whether teams also need a hosted, read-only page.'] }),
 ] });
 
@@ -114,7 +114,7 @@ const relay = n('relay', 'Relay', 'Carries, cannot read', 'A small meeting point
   n('relay-carries', 'What it carries', 'Sealed messages', 'Everything is signed, and secrets are encrypted for one box.', { how: ['Signed orders.', 'Encrypted secrets.', 'Signed member lists.', 'Signed results from the box.'], open: ['How much it may learn, such as service names and deploy times.'] }),
   n('relay-backup', 'Encrypted backup', 'A copy of the store', 'Keeps an encrypted copy of targets, secrets and history.', { how: ['A lost laptop loses nothing.', 'A lost box can be rebuilt with the recovery key.'], stop: ['The backup becoming a second place to steal secrets.'] }),
   n('relay-hacked', 'If it is hacked', 'Delay, not control', 'The design assumes that this could happen.', { how: ['It can delay or block deploys.', 'It can see that traffic happens.'], stop: ['Forging an order.', 'Reading a secret.', 'Adding a member.'], fail: ['Running services continue. Use SSH to deliver orders meanwhile.'] }),
-  n('relay-ssh', 'SSH fallback', 'Same order, other road', 'If the relay is down, the CLI can hand the same signed order over SSH.', { how: ['Uses a caisson user without a shell.', 'It can only deliver an order or ask for status.', 'The signature is still checked.'], stop: ['A stolen SSH key deploying anything.'], open: ['Test this with Tailscale SSH, which skips the usual per-key restrictions.'] }),
+  n('relay-ssh', 'SSH fallback', 'Same order, other road', 'If the relay is down, the CLI can hand the same signed order over SSH.', { how: ['Uses a shiplocked user without a shell.', 'It can only deliver an order or ask for status.', 'The signature is still checked.'], stop: ['A stolen SSH key deploying anything.'], open: ['Test this with Tailscale SSH, which skips the usual per-key restrictions.'] }),
 ] });
 
 const gate = n('gate', 'Gate', 'Checks every order', 'The first thing an order meets. Every check must pass. An error counts as a refusal.', { flow: 1, kids: [
@@ -152,7 +152,7 @@ const service = n('service', 'Your service', 'Sealed container', 'The app runs i
   n('svc-kernel', 'Extra isolation', 'For risky services', 'Plain containers share the core of the server\'s system. A stronger layer can sit between.', { how: ['Use gVisor with Docker for services that need it.'], stop: ['Many ways of escaping a container.'], open: ['Which services need it, and what it costs in speed.'] }),
 ] });
 
-const box = n('box', 'Box', 'The only place secrets open', 'Your server. A small Caisson program with a fixed list of actions does the work, so containers never control Docker.', {
+const box = n('box', 'Box', 'The only place secrets open', 'Your server. A small Shiplocked program with a fixed list of actions does the work, so containers never control Docker.', {
   kids: [gate, ops, n('receipt', 'Signed result', 'Written here first', 'The box signs what happened, whether it worked or not.', {
     how: ['Records the order, the image, the time and the result.', 'Gives each record the next number.', 'Writes it on the box first, then sends it to the audit log.'], stop: ['A failed or refused deploy disappearing quietly.'], fail: ['If the log is unreachable, deploys still work and the record is sent later.'] }),
   vault, service, n('data', 'Data', 'Shared engine, separate logins', 'Postgres and Redis run once per box. Each service sees only its own part.', { kids: [
@@ -172,7 +172,7 @@ const audit = n('audit', 'Audit log', 'Proof of who did what', 'A record that ca
   n('log-publish', 'Published root', 'Kept outside', 'The signed root is regularly copied somewhere the company does not control.', { how: ['For example a timestamp service, your auditor, or a public blockchain.', 'Only one fingerprint is published.'], stop: ['The operator showing different histories to different people.'], open: ['Which place to use by default.'] }),
 ] });
 
-const root = n('map', 'Caisson', '', '', { kids: [people, agent, repo, cli, builder, relay, audit, box],
+const root = n('map', 'Shiplocked', '', '', { kids: [people, agent, repo, cli, builder, relay, audit, box],
   wide: [[1, 1], [1, 2], [1, 3], [2, 1, 1, 2], [2, 3, 2, 1], [3, 1], [3, 2], [4, 1, 1, 3]],
   tall: [[1, 1, 2, 1], [3, 1, 2, 1], [5, 1, 2, 1], [1, 2, 4, 1], [4, 3, 3, 1], [1, 3, 3, 1], [1, 5, 6, 1], [1, 4, 6, 1]],
   edges: [['people', 'cli', 'touch'], ['agent', 'cli', 'prepares'], ['repo', 'builder', 'commit'], ['cli', 'builder', 'build this'], ['cli', 'relay', 'signed order'], ['relay', 'box', 'collected'], ['builder', 'box', 'image'], ['box', 'audit', 'result']] });
@@ -180,7 +180,7 @@ const root = n('map', 'Caisson', '', '', { kids: [people, agent, repo, cli, buil
 // Steps: [text, node to look inside, edge "from>to" (either direction) or null]
 const stories = [
   ['Deploy', [
-    ['An agent or a person runs caisson deploy. Nothing in production changes yet.', 'cli-deploy', 'agent>cli'],
+    ['An agent or a person runs shiplocked deploy. Nothing in production changes yet.', 'cli-deploy', 'agent>cli'],
     ['The CLI asks for a build of one pushed commit.', 'dep-ready', 'cli>builder'],
     ['The builder fetches exactly that commit from the repo.', 'build-fetch', 'repo>builder'],
     ['It builds the image and starts it once as a test, without production secrets.', 'build-boot', null, 'builder'],

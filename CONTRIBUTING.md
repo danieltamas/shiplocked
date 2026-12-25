@@ -1,6 +1,6 @@
-# Contributing to Caisson
+# Contributing to Shiplocked
 
-Thanks for looking. Caisson is in design, so the most useful contribution today is a hole in the
+Thanks for looking. Shiplocked is in design, so the most useful contribution today is a hole in the
 [threat model](docs/THREAT-MODEL.md) or in the [plan](docs/PLAN.md). Open an issue for it.
 
 ## Rules a change must follow

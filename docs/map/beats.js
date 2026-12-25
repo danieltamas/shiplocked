@@ -4,8 +4,8 @@
 const inside = [
   [ // Deploy
     ['command', 'Where shop runs', ['service    shop', 'box        my-server', 'domain     shop.example'], [
-      ['agent-prepare', 'The agent runs caisson deploy in the project folder. A person would run the same command.', []],
-      ['toml-name', 'The CLI reads the service name from caisson.toml.', [0]],
+      ['agent-prepare', 'The agent runs shiplocked deploy in the project folder. A person would run the same command.', []],
+      ['toml-name', 'The CLI reads the service name from shiplocked.toml.', [0]],
       ['dep-ask', 'It looks up the target that an owner signed earlier. If there is none, only a person can fill it in.', [1, 2]]]],
     ['build request', 'Ready check', ['commit     9e06f23 pushed', 'disk       41 GB free', 'secrets    2 of 2 set', 'lock       taken by this deploy'], [
       ['dep-ready', 'The CLI checks that the commit is on the pushed release branch.', [0]],
@@ -26,7 +26,7 @@ const inside = [
       ['dep-build', 'The builder returns the fingerprint and the list of migrations.', [0, 1]],
       ['dep-summary', 'The CLI asks the box which version runs now.', [2]],
       ['dep-summary', 'It reads the new migrations. Deleting or renaming would need a separate approval.', [3]],
-      ['dep-summary', 'It compares caisson.toml with the approved version. New access would be highlighted here.', [4]]]],
+      ['dep-summary', 'It compares shiplocked.toml with the approved version. New access would be highlighted here.', [4]]]],
     ['order', 'The order', ['order      8f21, use once', 'service    shop on my-server', 'image      sha256:7c1e...b04d', 'replaces   sha256:41de...9a02', 'expires    in 10 minutes', 'signer     owner key 1', 'signature  3045...a7e1'], [
       ['dep-summary', 'You read the summary.', []],
       ['dep-touch', 'The CLI writes the order. It names exactly what you saw.', [0, 1, 2, 3, 4]],
@@ -69,7 +69,7 @@ const inside = [
   ],
   [ // Add a secret
     ['request', 'Secret request', ['service    shop', 'name       STRIPE_KEY', 'status     missing', 'asked by   agent'], [
-      ['toml-secrets', 'The CLI compares the names in caisson.toml with the names set on the box.', [0, 1, 2]],
+      ['toml-secrets', 'The CLI compares the names in shiplocked.toml with the names set on the box.', [0, 1, 2]],
       ['agent-request', 'The agent files a request with the name. It has no way to enter a value.', [3]]]],
     ['secret value', 'On your device only', ['name       STRIPE_KEY', 'value      hidden while you paste', 'box key    my-server, checked', 'sealed     for the box', 'copy       for the recovery key', 'signature  yours'], [
       ['sec-set', 'You paste the value into a hidden prompt. It does not enter the command history.', [0, 1]],
@@ -113,7 +113,7 @@ const inside = [
   ],
   [ // Remove a teammate
     ['member list', 'New member list', ['version    9', 'removed    1 deployer', 'signature  owner key 1'], [
-      ['rem-sign', 'You run caisson remove. The CLI writes a list without that person.', [0, 1]],
+      ['rem-sign', 'You run shiplocked remove. The CLI writes a list without that person.', [0, 1]],
       ['signing-key', 'Your touch signs it.', [2]]]],
     ['member list', 'Sending', ['boxes      2', 'cancelled  1 waiting order'], [
       ['relay-carries', 'The relay sends the new list to every box of the project.', [0]],
@@ -152,7 +152,7 @@ const inside = [
   ],
   [ // Server reboot
     ['start', 'Starting', ['login      not needed', 'relay      not needed yet', 'box key    ready'], [
-      ['vault-reboot', 'The system starts the Caisson program before any service.', [0, 1]],
+      ['vault-reboot', 'The system starts the Shiplocked program before any service.', [0, 1]],
       ['vault-key', 'The box key becomes available on this machine only.', [2]]]],
     ['secrets', 'Opening the vault', ['on disk    2 encrypted secrets', 'in memory  2 opened', 'readable by the vault only'], [
       ['vault-open', 'The vault reads its own encrypted copy from disk.', [0]],

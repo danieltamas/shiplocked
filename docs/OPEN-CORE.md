@@ -1,6 +1,6 @@
 # What is free and what will be paid
 
-Caisson is open source. Paid features for larger organisations come later, and none exists today. This
+Shiplocked is open source. Paid features for larger organisations come later, and none exists today. This
 page sets the border before the first line of code, so nobody has to guess it.
 
 ## The rule
@@ -20,7 +20,7 @@ A safety feature never moves from free to paid.
 | Approval | One touch, and a required second person | Rules for a whole organisation: groups, time windows, exceptions with an end date |
 | Secrets | Keystore, recovery key, import | Connection to a company vault or a hardware security module |
 | Agents | Agent keys, limits, the local MCP server | Rules for agents across an organisation |
-| Audit | Signed receipts, the log, proofs, `caisson verify` | Reports for auditors, long retention, a live feed to a security system |
+| Audit | Signed receipts, the log, proofs, `shiplocked verify` | Reports for auditors, long retention, a live feed to a security system |
 | Relay | The full relay, to run yourself | A relay that we run, with an uptime promise |
 | Help | GitHub issues | Support contract, long-term versions, help with setup |
 
@@ -44,9 +44,8 @@ Two borders need a reason:
 
 ## Licence and name
 
-- This repository is under the [MIT licence](../LICENSE), like the other tools by the same maker.
-- Before the first outside contribution, the owner decides between MIT and Apache-2.0. Apache-2.0 adds a
-  patent grant, which companies often ask for. The change is easy now and hard later.
+- This repository is under the [Apache-2.0 licence](../LICENSE). It lets anyone use the code, also in a
+  company, and it adds a patent grant, which companies often ask for.
 - Contributors keep their copyright and sign off each commit (DCO). There is no contributor agreement that
   would allow a change to a closed licence.
 - The licence covers the code, not the name or the logo.
