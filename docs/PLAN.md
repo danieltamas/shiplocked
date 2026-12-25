@@ -8,7 +8,7 @@ person approves it with one touch. The server checks that approval and does the 
 One command, `caisson deploy`, replaces the copied deploy script, the environment file on the laptop and
 the shared deploy token.
 
-The [map](https://caisson.danieltamas.com) shows every part. The rules for safety are in
+The [map](https://danieltamas.github.io/caisson) shows every part. The rules for safety are in
 [THREAT-MODEL.md](THREAT-MODEL.md). The border between free and paid is in [OPEN-CORE.md](OPEN-CORE.md).
 
 ## Complete when

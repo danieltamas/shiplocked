@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://caisson.danieltamas.com">
+  <a href="https://danieltamas.github.io/caisson">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/media/map-dark.jpg">
       <img src="docs/media/map-light.jpg" alt="The Caisson map: a harbour drawn in ink lines, with the people, the agent, the repo, the CLI and the builder on the shore, and the relay, the box and the audit log across the water" width="880">
@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="https://caisson.danieltamas.com"><b>Explore the map</b></a> &nbsp;|&nbsp;
+  <a href="https://danieltamas.github.io/caisson"><b>Explore the map</b></a> &nbsp;|&nbsp;
   <a href="#one-deploy-start-to-finish">How it works</a> &nbsp;|&nbsp;
   <a href="#what-an-agent-can-and-cannot-do">Agents</a> &nbsp;|&nbsp;
   <a href="#security">Security</a> &nbsp;|&nbsp;
